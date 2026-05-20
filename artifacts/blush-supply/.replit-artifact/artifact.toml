@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Blush Supply"
+version = "1.0.0"
+id = "artifacts/blush-supply"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25559
+
+[services.development]
+run = "pnpm --filter @workspace/blush-supply run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/blush-supply", "run", "build" ]
+publicDir = "artifacts/blush-supply/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25559"
+BASE_PATH = "/"
